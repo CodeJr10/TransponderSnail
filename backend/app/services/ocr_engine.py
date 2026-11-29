@@ -6,8 +6,7 @@ if settings.tesseract_cmd is not None:
 
     pytesseract.pytesseract.tesseract_cmd = settings.tesseract_cmd
 
-def read_image_text(image_path: str, psm = 3) -> str:
-    image = Image.open(image_path)
+def image_to_text(image: Image, psm = 3) -> str:
 
     config = f"--psm {psm}"
 
