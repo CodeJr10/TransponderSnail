@@ -1,6 +1,7 @@
 import sys
 from app.services.ocr_engine import image_to_text
-from PIL import Image
+from app.services.preprocess import load_image
+from pathlib import Path
 
 if len(sys.argv) > 2:
     psm = int(sys.argv[2])
@@ -9,7 +10,8 @@ else:
 
 print(psm)
 
-image = Image.open(sys.argv[1])
+data = Path(sys.argv[1]).read_bytes()
+image = load_image(data)
 image_text = image_to_text(image,psm)
 
 
