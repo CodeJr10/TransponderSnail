@@ -1,6 +1,6 @@
 from PIL import Image,ImageOps,UnidentifiedImageError
 import io
-def load_image(data:int) -> Image:
+def load_image(data:bytes) -> Image.Image:
     try:
         image = Image.open(io.BytesIO(data))
 
