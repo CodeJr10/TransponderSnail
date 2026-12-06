@@ -31,4 +31,10 @@ def test_ocr_false_psm():
   response = client.post("/api/ocr", files={"file": ("test.jpg", ocr_image, "image/jpeg")}, data={"psm":false_psm_value})
 
   assert response.status_code == 400
+  assert response.json()["detail"]
 
+def test_ocr_wrong_file_type():
+  response = client.post("/api/ocr", files={"file": ("test.jpg", ocr_image, "image/plain" )})
+
+  assert response.status_code == 415
+  assert response.json()["detail"]
