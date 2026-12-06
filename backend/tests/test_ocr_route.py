@@ -17,8 +17,7 @@ client = TestClient(app)
 psm_value = 6
 false_psm_value = 99
 
-image_size_limit = settings.max_upload_mb
-
+image_size_limit = settings.max_upload_mb * 1024 * 1024
 # CHECKING SERVER IS RUNNING
 def test_health():
   response = client.get("/health")
@@ -64,3 +63,9 @@ def test_ocr_missing_image_input():
   assert response.status_code == 422
 
 # CHECK IMAGE SIZE TOO LARGE
+
+def test_ocr_image_size_too_large():
+  caseoh_image = b"x" * (image_size_limit + 1)
+  response = client.post("/api/ocr", files={"file": ("big.jpg",caseoh_image,"image/jpeg" )})
+
+  assert response.status_code == 413
