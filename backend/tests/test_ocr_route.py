@@ -3,6 +3,7 @@ from fastapi.testclient import TestClient
 # from app.api.routes_ocr import router as ocr_router
 from app.main import app
 from pathlib import Path
+from app.config import settings
 
 
 image_path = Path(__file__).parent / "images/stock_gs200.jpg"
@@ -15,6 +16,8 @@ client = TestClient(app)
 
 psm_value = 6
 false_psm_value = 99
+
+image_size_limit = settings.max_upload_mb
 
 # CHECKING SERVER IS RUNNING
 def test_health():
@@ -53,4 +56,11 @@ def test_ocr_wrong_file_type():
   assert response.status_code == 415
   assert response.json()["detail"]
 
-# CHECKING CORRUPT IMAGE
+# CHECKING MISSING IMAGE
+
+def test_ocr_missing_image_input():
+  response = client.post("/api/ocr", files={}, data={"psm": psm_value})
+
+  assert response.status_code == 422
+
+# CHECK IMAGE SIZE TOO LARGE
