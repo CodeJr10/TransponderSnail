@@ -62,6 +62,15 @@ def test_ocr_missing_image_input():
 
   assert response.status_code == 422
 
+# CHECK CORRUPT IMAGE
+
+def ocr_test_corrupt_image():
+  response = client.post("/api/ocr", files={"file": ("test.jpg", ocr_image_false, "image.jpeg")})
+
+  assert response.status_code == 400
+
+
+
 # CHECK IMAGE SIZE TOO LARGE
 
 def test_ocr_image_size_too_large():
