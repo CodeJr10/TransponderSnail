@@ -1,0 +1,40 @@
+/* NAVBAR */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  color: white;
+  gap: 40px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: white;
+  cursor: pointer;
+}
+
+.auth-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.auth-buttons .signin-button {
+  /* background-color: #03a9f4; */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 5px;
+}
+
+.auth-buttons .login-button {
+  background-color: white;
+  color: #03a9f4;
+  border: none;
+  border-radius: 4px;
+}
