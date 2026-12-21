@@ -2,9 +2,11 @@ import { useRef } from "react";
 
 export default function Hero() {
   const fileInputRef = useRef(null);
-  console.log(fileInputRef);
 
-  // const readFileInput = function () {};
+  function openFilePicker() {
+    fileInputRef.current?.click();
+  }
+
   return (
     <section className="hero">
       <div className="hero-content">
@@ -17,11 +19,13 @@ export default function Hero() {
       <div className="uploadSection">
         <input
           type="file"
-          className=""
           accept="image/png, image/jpeg, image/webp"
           ref={fileInputRef}
+          hidden
         />
-        <button className="uploadImage">Upload Image</button>
+        <button className="uploadImage" type="button" onClick={openFilePicker}>
+          Upload Image
+        </button>
       </div>
     </section>
   );
