@@ -1,10 +1,20 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 export default function Hero() {
   const fileInputRef = useRef(null);
+  const [selectedFile, setSelectedFile] = useState(null);
 
   function openFilePicker() {
     fileInputRef.current?.click();
+  }
+
+  function selectInputFile(e) {
+    if (e.target.files[0] === undefined) {
+      return;
+    }
+
+    setSelectedFile(e.target.files[0]);
+    e.target.value = "";
   }
 
   return (
@@ -22,10 +32,12 @@ export default function Hero() {
           accept="image/png, image/jpeg, image/webp"
           ref={fileInputRef}
           hidden
+          onChange={selectInputFile}
         />
         <button className="uploadImage" type="button" onClick={openFilePicker}>
           Upload Image
         </button>
+        <p className="fileName">{selectedFile && selectedFile.name}</p>
       </div>
     </section>
   );
