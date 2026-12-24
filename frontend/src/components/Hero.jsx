@@ -1,10 +1,13 @@
 import { useRef, useState } from "react";
 
+import LoadingScreen from "./LoadingScreen";
 import imageToText from "../api/ocr";
 
 export default function Hero() {
   const fileInputRef = useRef(null);
   const [disableButton, setDisableButton] = useState(false);
+  const [loadingScreen, setLoadingScreen] = useState(false);
+  const [clearResult, setClearResult] = useState(true);
   const [selectedFile, setSelectedFile] = useState(null);
   const [textResult, setTextResult] = useState(null);
 
@@ -13,6 +16,7 @@ export default function Hero() {
   }
 
   async function selectInputFile(e) {
+    setClearResult(false);
     const file = e.target.files[0];
     if (file === undefined) {
       return;
@@ -23,12 +27,15 @@ export default function Hero() {
     e.target.value = "";
 
     try {
+      setLoadingScreen(true);
       const text = await imageToText(file);
+      setClearResult(true);
       setTextResult(text);
     } catch (error) {
       console.error(error);
     } finally {
       setDisableButton(false);
+      setLoadingScreen(false);
     }
   }
   return (
@@ -59,7 +66,8 @@ export default function Hero() {
         <p className="fileName">{selectedFile && selectedFile.name}</p>
       </div>
 
-      <div className="text-section">{textResult}</div>
+      <div className="text-section">{clearResult && textResult}</div>
+      <div className="loading-screen">{loadingScreen && <LoadingScreen />}</div>
     </section>
   );
 }
