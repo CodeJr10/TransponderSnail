@@ -1,22 +1,32 @@
 import { useRef, useState } from "react";
 
+import imageToText from "../api/ocr";
+
 export default function Hero() {
   const fileInputRef = useRef(null);
   const [selectedFile, setSelectedFile] = useState(null);
+  const [textResult, setTextResult] = useState(null);
 
   function openFilePicker() {
     fileInputRef.current?.click();
   }
 
-  function selectInputFile(e) {
-    if (e.target.files[0] === undefined) {
+  async function selectInputFile(e) {
+    const file = e.target.files[0];
+    if (file === undefined) {
       return;
     }
 
-    setSelectedFile(e.target.files[0]);
+    setSelectedFile(file);
     e.target.value = "";
-  }
 
+    try {
+      const text = await imageToText(file);
+      setTextResult(text);
+    } catch (error) {
+      console.error(error);
+    }
+  }
   return (
     <section className="hero">
       <div className="hero-content">
@@ -39,6 +49,8 @@ export default function Hero() {
         </button>
         <p className="fileName">{selectedFile && selectedFile.name}</p>
       </div>
+
+      <div className="text-section">{textResult}</div>
     </section>
   );
 }
