@@ -4,6 +4,7 @@ import imageToText from "../api/ocr";
 
 export default function Hero() {
   const fileInputRef = useRef(null);
+  const [disableButton, setDisableButton] = useState(false);
   const [selectedFile, setSelectedFile] = useState(null);
   const [textResult, setTextResult] = useState(null);
 
@@ -17,6 +18,7 @@ export default function Hero() {
       return;
     }
 
+    setDisableButton(true);
     setSelectedFile(file);
     e.target.value = "";
 
@@ -25,6 +27,8 @@ export default function Hero() {
       setTextResult(text);
     } catch (error) {
       console.error(error);
+    } finally {
+      setDisableButton(false);
     }
   }
   return (
@@ -44,7 +48,12 @@ export default function Hero() {
           hidden
           onChange={selectInputFile}
         />
-        <button className="uploadImage" type="button" onClick={openFilePicker}>
+        <button
+          className="uploadImage"
+          type="button"
+          onClick={openFilePicker}
+          disabled={disableButton}
+        >
           Upload Image
         </button>
         <p className="fileName">{selectedFile && selectedFile.name}</p>
