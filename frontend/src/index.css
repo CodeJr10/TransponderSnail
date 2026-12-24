@@ -5,6 +5,8 @@ body {
 }
 
 :root {
+  --primary-color: #03a9f4;
+  --secondary-color: #16171d;
   --text: #6b6375;
   --text-h: #08060d;
   --bg: #fff;
