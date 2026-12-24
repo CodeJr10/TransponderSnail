@@ -20,6 +20,8 @@ async function getErrorMessage(response) {
     console.log("Validation error", body.detail);
     return "The request is invalid, try with different image";
   }
+
+  return `Request failed with ${response.status}`;
 }
 
 export default async function imageToText(file) {
