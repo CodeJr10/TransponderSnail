@@ -8,6 +8,7 @@ export default function Hero() {
   const [isLoading, setIsLoading] = useState(false);
   const [selectedFile, setSelectedFile] = useState(null);
   const [textResult, setTextResult] = useState(null);
+  const [errorMessage, setErrorMessage] = useState(null);
 
   // const synthIsActive = true;
 
@@ -22,6 +23,7 @@ export default function Hero() {
       return;
     }
     setTextResult(null);
+    setErrorMessage(null);
 
     setSelectedFile(file);
     e.target.value = "";
@@ -33,6 +35,7 @@ export default function Hero() {
       setTextResult(text);
     } catch (error) {
       console.error(error);
+      setErrorMessage(error.message);
     } finally {
       setIsLoading(false);
     }
@@ -80,6 +83,12 @@ export default function Hero() {
         <p className="fileName">{selectedFile && selectedFile.name}</p>
       </div>
       {isLoading && <div className="loading-screen">{<LoadingScreen />}</div>}
+
+      {errorMessage && (
+        <div className="error-message" role="alert">
+          {errorMessage}
+        </div>
+      )}
 
       {textResult && <div className="text-section">{textResult}</div>}
       {textResult && (
