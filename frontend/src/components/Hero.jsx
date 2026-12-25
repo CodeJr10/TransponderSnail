@@ -5,7 +5,7 @@ import imageToText from "../api/ocr";
 
 export default function Hero() {
   const fileInputRef = useRef(null);
-  const [isLoadingScreen, setIsLoadingScreen] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [selectedFile, setSelectedFile] = useState(null);
   const [textResult, setTextResult] = useState(null);
 
@@ -24,13 +24,13 @@ export default function Hero() {
     e.target.value = "";
 
     try {
-      setIsLoadingScreen(true);
+      setIsLoading(true);
       const text = await imageToText(file);
       setTextResult(text);
     } catch (error) {
       console.error(error);
     } finally {
-      setIsLoadingScreen(false);
+      setIsLoading(false);
     }
   }
   return (
@@ -54,7 +54,7 @@ export default function Hero() {
           className="uploadImage"
           type="button"
           onClick={openFilePicker}
-          disabled={isLoadingScreen}
+          disabled={isLoading}
         >
           Upload Image
         </button>
@@ -62,9 +62,7 @@ export default function Hero() {
       </div>
 
       <div className="text-section">{textResult && textResult}</div>
-      <div className="loading-screen">
-        {isLoadingScreen && <LoadingScreen />}
-      </div>
+      <div className="loading-screen">{isLoading && <LoadingScreen />}</div>
     </section>
   );
 }
