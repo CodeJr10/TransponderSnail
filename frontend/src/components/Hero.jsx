@@ -9,6 +9,8 @@ export default function Hero() {
   const [selectedFile, setSelectedFile] = useState(null);
   const [textResult, setTextResult] = useState(null);
   const [errorMessage, setErrorMessage] = useState(null);
+  const [isPaused, setIsPaused] = useState(false);
+  const [showButton, setShowButton] = useState(false);
   const synth = window.speechSynthesis;
 
   // open file explorer
@@ -28,7 +30,7 @@ export default function Hero() {
     setSelectedFile(file);
     e.target.value = "";
     synth.cancel();
-
+    setShowButton(false);
     try {
       setIsLoading(true);
       const text = await imageToText(file);
@@ -43,8 +45,10 @@ export default function Hero() {
 
   // read ocr text using speechSynthesis
   function readText() {
+    setShowButton(true);
     if (textResult) {
       synth.cancel();
+      setIsPaused(false);
 
       const utterance = new SpeechSynthesisUtterance(textResult);
 
@@ -56,8 +60,10 @@ export default function Hero() {
   function pauseResumeRead() {
     if (synth.speaking && !synth.paused) {
       synth.pause();
+      setIsPaused(true);
     } else if (synth.paused) {
       synth.resume();
+      setIsPaused(false);
     }
   }
 
@@ -103,9 +109,46 @@ export default function Hero() {
           Read-aloud
         </button>
       )}
-      {textResult && (
+      {showButton && (
         <button className="pause-read" type="button" onClick={pauseResumeRead}>
-          Pause-read
+          {isPaused ? (
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor"
+              class="size-2"
+              width={40}
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+              />
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15.91 11.672a.375.375 0 0 1 0 .656l-5.603 3.113a.375.375 0 0 1-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112Z"
+              />
+            </svg>
+          ) : (
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              strokeWidth={1.5}
+              stroke="currentColor"
+              className="size-2"
+              width={40}
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M14.25 9v6m-4.5 0V9M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+              />
+            </svg>
+          )}
         </button>
       )}
     </section>
