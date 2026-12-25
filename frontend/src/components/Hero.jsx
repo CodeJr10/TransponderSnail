@@ -9,9 +9,12 @@ export default function Hero() {
   const [selectedFile, setSelectedFile] = useState(null);
   const [textResult, setTextResult] = useState(null);
 
+  // const synthIsActive = true;
+
   function openFilePicker() {
     fileInputRef.current?.click();
   }
+  const synth = window.speechSynthesis;
 
   async function selectInputFile(e) {
     const file = e.target.files[0];
@@ -22,6 +25,7 @@ export default function Hero() {
 
     setSelectedFile(file);
     e.target.value = "";
+    synth.cancel();
 
     try {
       setIsLoading(true);
@@ -35,12 +39,17 @@ export default function Hero() {
   }
   function readText() {
     if (textResult) {
-      const synth = window.speechSynthesis;
       synth.cancel();
 
       const utterance = new SpeechSynthesisUtterance(textResult);
 
-      speechSynthesis.speak(utterance);
+      synth.speak(utterance);
+    }
+  }
+
+  function pauseRead() {
+    if (synth.speaking) {
+      synth.pause();
     }
   }
   return (
@@ -70,6 +79,7 @@ export default function Hero() {
         </button>
         <p className="fileName">{selectedFile && selectedFile.name}</p>
       </div>
+      {isLoading && <div className="loading-screen">{<LoadingScreen />}</div>}
 
       {textResult && <div className="text-section">{textResult}</div>}
       {textResult && (
@@ -77,7 +87,11 @@ export default function Hero() {
           Read-aloud
         </button>
       )}
-      {isLoading && <div className="loading-screen">{<LoadingScreen />}</div>}
+      {textResult && (
+        <button className="pause-read" type="button" onClick={pauseRead}>
+          Pause-read
+        </button>
+      )}
     </section>
   );
 }
