@@ -61,8 +61,8 @@ export default function Hero() {
         <p className="fileName">{selectedFile && selectedFile.name}</p>
       </div>
 
-      <div className="text-section">{textResult && textResult}</div>
-      <div className="loading-screen">{isLoading && <LoadingScreen />}</div>
+      {textResult && <div className="text-section">{textResult}</div>}
+      {isLoading && <div className="loading-screen">{<LoadingScreen />}</div>}
     </section>
   );
 }
