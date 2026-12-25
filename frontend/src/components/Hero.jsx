@@ -9,14 +9,14 @@ export default function Hero() {
   const [selectedFile, setSelectedFile] = useState(null);
   const [textResult, setTextResult] = useState(null);
   const [errorMessage, setErrorMessage] = useState(null);
+  const synth = window.speechSynthesis;
 
-  // const synthIsActive = true;
-
+  // open file explorer
   function openFilePicker() {
     fileInputRef.current?.click();
   }
-  const synth = window.speechSynthesis;
 
+  // select file from the file explorer & display ocr text
   async function selectInputFile(e) {
     const file = e.target.files[0];
     if (file === undefined) {
@@ -40,6 +40,8 @@ export default function Hero() {
       setIsLoading(false);
     }
   }
+
+  // read ocr text using speechSynthesis
   function readText() {
     if (textResult) {
       synth.cancel();
@@ -50,11 +52,16 @@ export default function Hero() {
     }
   }
 
-  function pauseRead() {
-    if (synth.speaking) {
+  // pause ocr text speech
+  function pauseResumeRead() {
+    if (synth.speaking && !synth.paused) {
       synth.pause();
+    } else if (synth.paused) {
+      synth.resume();
     }
   }
+
+  // DOM content
   return (
     <section className="hero">
       <div className="hero-content">
@@ -97,7 +104,7 @@ export default function Hero() {
         </button>
       )}
       {textResult && (
-        <button className="pause-read" type="button" onClick={pauseRead}>
+        <button className="pause-read" type="button" onClick={pauseResumeRead}>
           Pause-read
         </button>
       )}
