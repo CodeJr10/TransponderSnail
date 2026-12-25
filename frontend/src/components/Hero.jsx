@@ -14,11 +14,11 @@ export default function Hero() {
   }
 
   async function selectInputFile(e) {
-    setTextResult(null);
     const file = e.target.files[0];
     if (file === undefined) {
       return;
     }
+    setTextResult(null);
 
     setSelectedFile(file);
     e.target.value = "";
@@ -31,6 +31,16 @@ export default function Hero() {
       console.error(error);
     } finally {
       setIsLoading(false);
+    }
+  }
+  function readText() {
+    if (textResult) {
+      const synth = window.speechSynthesis;
+      synth.cancel();
+
+      const utterance = new SpeechSynthesisUtterance(textResult);
+
+      speechSynthesis.speak(utterance);
     }
   }
   return (
@@ -62,6 +72,11 @@ export default function Hero() {
       </div>
 
       {textResult && <div className="text-section">{textResult}</div>}
+      {textResult && (
+        <button className="read-aloud" type="button" onClick={readText}>
+          Read-aloud
+        </button>
+      )}
       {isLoading && <div className="loading-screen">{<LoadingScreen />}</div>}
     </section>
   );
