@@ -53,6 +53,8 @@ export default function Hero() {
   const [selectedFile, setSelectedFile] = useState(null);
   const [textResult, setTextResult] = useState(null);
   const [errorMessage, setErrorMessage] = useState(null);
+  // const [isPaused, setIsPaused] = useState(false);
+  // const [showButton, setShowButton] = useState(false);
   const [speechState, setSpeechState] = useState("idle"); // "idle" || "speaking" || "paused"
   const synth = window.speechSynthesis;
   const utteranceRef = useRef(null);
@@ -118,13 +120,13 @@ export default function Hero() {
   }
 
   // pause ocr text speech
-  function pauseResumeRead() {
-    if (synth.speaking && !synth.paused) {
+  function togglePause() {
+    if (speechState === "speaking") {
       synth.pause();
-      setIsPaused(true);
-    } else if (synth.paused) {
+      setSpeechState("paused");
+    } else if (speechState === "paused") {
       synth.resume();
-      setIsPaused(false);
+      setSpeechState("speaking");
     }
   }
 
