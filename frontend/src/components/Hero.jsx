@@ -2,6 +2,50 @@ import { useRef, useState } from "react";
 
 import LoadingScreen from "./LoadingScreen";
 import imageToText from "../api/ocr";
+function PauseIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      strokeWidth={1.5}
+      stroke="currentColor"
+      className="size-2"
+      width={40}
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M14.25 9v6m-4.5 0V9M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+      />
+    </svg>
+  );
+}
+
+function PlayIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      strokeWidth="1.5"
+      stroke="currentColor"
+      className="size-2"
+      width={40}
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+      />
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M15.91 11.672a.375.375 0 0 1 0 .656l-5.603 3.113a.375.375 0 0 1-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112Z"
+      />
+    </svg>
+  );
+}
 
 export default function Hero() {
   const fileInputRef = useRef(null);
@@ -9,8 +53,7 @@ export default function Hero() {
   const [selectedFile, setSelectedFile] = useState(null);
   const [textResult, setTextResult] = useState(null);
   const [errorMessage, setErrorMessage] = useState(null);
-  const [isPaused, setIsPaused] = useState(false);
-  const [showButton, setShowButton] = useState(false);
+  const [speechState, setSpeechState] = useState("idle"); // "idle" || "speaking" || "paused"
   const synth = window.speechSynthesis;
 
   // open file explorer
@@ -109,47 +152,22 @@ export default function Hero() {
           Read-aloud
         </button>
       )}
-      {showButton && (
-        <button className="pause-read" type="button" onClick={pauseResumeRead}>
-          {isPaused ? (
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth="1.5"
-              stroke="currentColor"
-              className="size-2"
-              width={40}
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
-              />
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M15.91 11.672a.375.375 0 0 1 0 .656l-5.603 3.113a.375.375 0 0 1-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112Z"
-              />
-            </svg>
-          ) : (
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={1.5}
-              stroke="currentColor"
-              className="size-2"
-              width={40}
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M14.25 9v6m-4.5 0V9M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
-              />
-            </svg>
-          )}
-        </button>
+      {speechState !== "idle" && (
+        <>
+          <button
+            className="pause-read"
+            type="button"
+            onClick={togglePause}
+            aria-label={
+              speechState === "paused" ? "Resume reading" : "Pause reading"
+            }
+          >
+            {speechState === "paused" ? <PlayIcon /> : <PauseIcon />}
+          </button>
+          <button className="stop-read" type="button" onClick={stopReading}>
+            Stop
+          </button>
+        </>
       )}
     </section>
   );
