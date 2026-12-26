@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 import LoadingScreen from "./LoadingScreen";
 import imageToText from "../api/ocr";
+
 function PauseIcon() {
   return (
     <svg
@@ -53,8 +54,6 @@ export default function Hero() {
   const [selectedFile, setSelectedFile] = useState(null);
   const [textResult, setTextResult] = useState(null);
   const [errorMessage, setErrorMessage] = useState(null);
-  // const [isPaused, setIsPaused] = useState(false);
-  // const [showButton, setShowButton] = useState(false);
   const [speechState, setSpeechState] = useState("idle"); // "idle" || "speaking" || "paused"
   const synth = window.speechSynthesis;
   const utteranceRef = useRef(null);
