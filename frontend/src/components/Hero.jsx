@@ -96,15 +96,25 @@ export default function Hero() {
 
   // read ocr text using speechSynthesis
   function readText() {
-    setShowButton(true);
-    if (textResult) {
-      synth.cancel();
-      setIsPaused(false);
+    if (!textResult) return;
 
-      const utterance = new SpeechSynthesisUtterance(textResult);
+    stopReading();
+    synth.resume();
 
-      synth.speak(utterance);
-    }
+    const utterance = new SpeechSynthesisUtterance(textResult);
+    utteranceRef.current = utterance;
+
+    const finish = () => {
+      if (utteranceRef.current === utterance) {
+        setSpeechState("idle");
+      }
+    };
+
+    utterance.onend = finish;
+    utterance.onerror = finish;
+
+    synth.speak(utterance);
+    setSpeechState("speaking");
   }
 
   // pause ocr text speech
