@@ -76,8 +76,7 @@ export default function Hero() {
 
     setSelectedFile(file);
     e.target.value = "";
-    synth.cancel();
-    setShowButton(false);
+    stopReading();
     try {
       setIsLoading(true);
       const text = await imageToText(file);
@@ -88,6 +87,11 @@ export default function Hero() {
     } finally {
       setIsLoading(false);
     }
+  }
+  function stopReading() {
+    utteranceRef.current = null;
+    synth.cancel();
+    setSpeechState("idle");
   }
 
   // read ocr text using speechSynthesis
