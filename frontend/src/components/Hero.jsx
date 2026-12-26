@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import LoadingScreen from "./LoadingScreen";
 import imageToText from "../api/ocr";
@@ -55,7 +55,11 @@ export default function Hero() {
   const [errorMessage, setErrorMessage] = useState(null);
   const [speechState, setSpeechState] = useState("idle"); // "idle" || "speaking" || "paused"
   const synth = window.speechSynthesis;
+  const utteranceRef = useRef(null);
 
+  useEffect(() => {
+    return () => window.speechSynthesis.cancel();
+  }, []);
   // open file explorer
   function openFilePicker() {
     fileInputRef.current?.click();
